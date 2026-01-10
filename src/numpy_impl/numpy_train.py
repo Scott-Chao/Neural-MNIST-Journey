@@ -1,6 +1,6 @@
 import numpy as np
-from mnist_loader import load_data
-from backprop import MiniNet
+from numpy_impl.mnist_loader import load_data
+from numpy_impl.backprop import MiniNet
 
 (x_train, y_train), (x_test, y_test) = load_data('mnist.npz')
 

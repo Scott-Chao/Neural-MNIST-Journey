@@ -1,10 +1,10 @@
 import torch
 import matplotlib.pyplot as plt
-from pytorch_mnist import ConvNet
+from model import ConvNet
 
 device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
 model = ConvNet().to(device)
-model.load_state_dict(torch.load("mnist_cnn.pth", map_location=device, weights_only=True))
+model.load_state_dict(torch.load("models/mnist_cnn.pth", map_location=device, weights_only=True))
 
 kernels = model.conv1.weight.detach().cpu()
 

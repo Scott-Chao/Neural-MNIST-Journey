@@ -2,13 +2,13 @@ import torch
 import torch.nn as nn
 from PIL import Image, ImageOps
 import torchvision.transforms as transforms
-from pytorch_mnist import ConvNet
+from src.model import ConvNet
 
 def predict(image_path):
     device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
 
     model = ConvNet()
-    model.load_state_dict(torch.load("mnist_cnn.pth", map_location=device, weights_only=True))
+    model.load_state_dict(torch.load("models/mnist_cnn.pth", map_location=device, weights_only=True))
     model.to(device)
     model.eval()
 
