@@ -2,25 +2,14 @@ import torch
 import torch.nn as nn
 from PIL import Image, ImageOps
 import torchvision.transforms as transforms
-
-class ConvNet(nn.Module):
-    def __init__(self):
-        super(ConvNet, self).__init__()
-        self.conv1 = nn.Conv2d(1, 10, kernel_size=5)
-        self.conv2 = nn.Conv2d(10, 20, kernel_size=5)
-        self.fc1 = nn.Linear(320, 50)
-        self.fc2 = nn.Linear(50, 10)
-
-    def forward(self, x):
-        x = torch.relu(torch.max_pool2d(self.conv1(x), 2))
-        x = torch.relu(torch.max_pool2d(self.conv2(x), 2))
-        x = x.view(-1, 320)
-        x = torch.relu(self.fc1(x))
-        return self.fc2(x)
+from pytorch_mnist import ConvNet
 
 def predict(image_path):
+    device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
+
     model = ConvNet()
-    model.load_state_dict(torch.load("mnist_cnn.pth"))
+    model.load_state_dict(torch.load("mnist_cnn.pth", map_location=device, weights_only=True))
+    model.to(device)
     model.eval()
 
     img = Image.open(image_path).convert('L')
@@ -32,7 +21,7 @@ def predict(image_path):
         transforms.Normalize((0.1307,), (0.3081,))
     ])
     
-    img_tensor = transform(img).unsqueeze(0)
+    img_tensor = transform(img).unsqueeze(0).to(device)
 
     with torch.no_grad():
         output = model(img_tensor)
