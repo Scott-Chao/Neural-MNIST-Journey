@@ -4,7 +4,7 @@ def load_data(path):
     with np.load(path) as data:
         x_train, y_train = data['x_train'], data['y_train']
         x_test, y_test = data['x_test'], data['y_test']
-    return (x_train, y_train), (x_test, x_test)
+    return (x_train, y_train), (x_test, y_test)
 
 (x_train, y_train), (x_test, y_test) = load_data('mnist.npz')
 
