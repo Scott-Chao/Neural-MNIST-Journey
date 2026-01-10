@@ -29,7 +29,7 @@ train_loader = torch.utils.data.DataLoader(
     batch_size=64, shuffle=True)
 
 model.train()
-for epoch in range(1):
+for epoch in range(10):
     for batch_idx, (data, target) in enumerate(train_loader):
         optimizer.zero_grad()
         output = model(data)
@@ -39,3 +39,6 @@ for epoch in range(1):
 
         if batch_idx % 100 == 0:
             print(f"Batch {batch_idx}, Loss: {loss.item():.4f}")
+
+torch.save(model.state_dict(), "mnist_cnn.pth")
+print("模型已保存至 mnist_cnn.pth")
