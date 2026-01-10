@@ -12,7 +12,7 @@
 * `src/numpy_impl/`: 纯 NumPy 实现的神经网络逻辑。
 * `src/model.py`: PyTorch 版卷积神经网络（WideAndDeepNet）定义。
 * `src/pytorch_impl/`: 训练、推理及 GPU 适配逻辑。
-* `visualize.py`: 权重与特征图可视化工具。
+* `src/visualize/`: 权重与特征图可视化工具。
 
 ## 快速开始
 1. 安装依赖: `pip install -r requirements.txt`
