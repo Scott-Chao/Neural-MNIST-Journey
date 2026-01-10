@@ -2,7 +2,7 @@ import torch
 import torchvision.transforms as transforms
 from PIL import Image, ImageOps
 import matplotlib.pyplot as plt
-from model import ConvNet
+from src.model import ConvNet
 
 def visualize_features(image_path):
     device = torch.device("cuda" if torch.cuda.is_available() else "cpu")

@@ -1,5 +1,7 @@
 # Neural-MNIST-Journey: 从零开始的深度学习之旅
 
+![Kernels Visualization](assets/kernels.png)
+
 这是一个记录我从底层原理（NumPy）逐步进阶到现代深度学习框架（PyTorch + GPU）的完整实验项目。
 
 ## 项目亮点
