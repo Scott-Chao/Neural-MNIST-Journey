@@ -6,16 +6,16 @@ from torchvision import datasets, transforms
 class ConvNet(nn.Module):
     def __init__(self):
         super(ConvNet, self).__init__()
-        self.conv1 = nn.Conv2d(1, 10, kernel_size=5)
-        self.conv2 = nn.Conv2d(10, 20, kernel_size=5)
-        self.fc1 = nn.Linear(320, 50)
+        self.conv1 = nn.Conv2d(1, 2, kernel_size=5)
+        self.conv2 = nn.Conv2d(2, 4, kernel_size=5)
+        self.fc1 = nn.Linear(64, 50)
         self.fc2 = nn.Linear(50, 10)
 
     def forward(self, x):
-        x = torch.sigmoid(torch.max_pool2d(self.conv1(x), 2))
-        x = torch.sigmoid(torch.max_pool2d(self.conv2(x), 2))
-        x = x.view(-1, 320)
-        x = torch.sigmoid(self.fc1(x))
+        x = torch.relu(torch.max_pool2d(self.conv1(x), 2))
+        x = torch.relu(torch.max_pool2d(self.conv2(x), 2))
+        x = x.view(-1, 64)
+        x = torch.relu(self.fc1(x))
         return self.fc2(x)
     
 device = torch.device("cpu")
